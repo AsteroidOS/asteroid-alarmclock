@@ -7,6 +7,7 @@ asteroid_app_qml_module(asteroid-alarmclock
 	TimePickerDialog.qml
 	DaysSelectorDialog.qml
 	AlarmListItem.qml
+	VibrationHint.qml
 )
 
 target_link_libraries(

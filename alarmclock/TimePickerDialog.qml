@@ -92,6 +92,9 @@ Item {
             bottomMargin: Dims.iconButtonMargin
         }
 
+        enabled: vibrationEnabled.value
+        opacity: enabled ? 1.0 : 0.3
+
         onClicked: {
             if(!isNewAlarm) {
                 var alarm = alarmModel.createAlarm();
@@ -112,6 +115,14 @@ Item {
             } else {
                 layerStack.push(daysSelectorLayer, {"newAlarmHour": hourLV.currentIndex+12*amPmLV.currentIndex, "newAlarmMinute": minuteLV.currentIndex, "popTimePicker": root.pop})
             }
+        }
+    }
+
+    VibrationHint {
+        anchors {
+            bottom: parent.bottom
+            horizontalCenter: parent.horizontalCenter
+            bottomMargin: Dims.iconButtonMargin + Dims.h(20)
         }
     }
 
