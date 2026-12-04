@@ -66,6 +66,9 @@ Item {
             bottomMargin: Dims.iconButtonMargin
         }
 
+        enabled: vibrationEnabled.value
+        opacity: enabled ? 1.0 : 0.3
+
         onClicked: {
             var daysString = "";
             if(buttonDayMon.checked) daysString = "m"
@@ -94,6 +97,14 @@ Item {
             alarm.save()
 
             root.pop();
+        }
+    }
+
+    VibrationHint {
+        anchors {
+            bottom: parent.bottom
+            horizontalCenter: parent.horizontalCenter
+            bottomMargin: Dims.iconButtonMargin + Dims.h(20)
         }
     }
 

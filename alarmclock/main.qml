@@ -20,6 +20,7 @@
 import QtQml
 import QtQuick
 import Nemo.Alarms
+import Nemo.Configuration
 import org.asteroid.controls
 
 Application {
@@ -36,6 +37,14 @@ Application {
     }
 
     AlarmsModel { id: alarmModel }
+
+    // An alarm only vibrates while this is true (ngfd drops alert vibration
+    // otherwise), so no alarm is set or turned on while it is false.
+    ConfigurationValue {
+        id: vibrationEnabled
+        key: "/desktop/asteroid/vibration"
+        defaultValue: true
+    }
     Instantiator {
         // This component is needed to access alarmModel.count() and alarmModel.get()
         id: alarmModelAccessor

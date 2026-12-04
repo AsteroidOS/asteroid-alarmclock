@@ -141,6 +141,8 @@ Item {
 
         Switch {
             id: enableSwitch
+            // turning an alarm off always works, turning it on needs vibration
+            enabled: checked || vibrationEnabled.value
             Component.onCompleted: checked = !isLastPage && alarm.enabled
             onCheckedChanged: {
                 if(alarm.enabled != checked) {
@@ -163,6 +165,14 @@ Item {
             }
             onClicked: alarm.deleteAlarm()
         }
+
+        VibrationHint {
+            anchors {
+                bottom: parent.bottom
+                horizontalCenter: parent.horizontalCenter
+                bottomMargin: Dims.iconButtonMargin + Dims.h(20)
+            }
+        }
     }
 
     Item {
@@ -177,7 +187,7 @@ Item {
             anchors.verticalCenterOffset: -Dims.h(5)
             color: ma.pressed ? "#333333": "black"
             radius: width/2
-            opacity: 0.2
+            opacity: vibrationEnabled.value ? 0.2 : 0.1
             width: Dims.w(25)
             height: width
         }
@@ -189,7 +199,9 @@ Item {
 
         Label {
             //% "Add an alarm"
-            text: qsTrId("id-add-alarm")
+            text: vibrationEnabled.value ? qsTrId("id-add-alarm")
+            //% "Vibration is off: activate Vibration to add an alarm"
+                                         : qsTrId("id-vibration-off-hint")
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             wrapMode: Text.Wrap
@@ -204,6 +216,7 @@ Item {
             width: Dims.w(70)
             height: Dims.h(70)
             anchors.centerIn: parent
+            enabled: vibrationEnabled.value
             onClicked: layerStack.push(timePickerLayer)
         }
     }
